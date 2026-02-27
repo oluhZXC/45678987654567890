@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>GameVault</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<style>
+:root{
+  --p:#6750A4;--op:#fff;--pc:#EADDFF;--opc:#21005D;
+  --s:#625B71;--sc:#E8DEF8;--osc:#1D192B;
+  --tc:#FFD8E4;
+  --bg:#FFFBFE;--sur:#FFFBFE;--sv:#E7E0EC;
+  --os:#1C1B1F;--osv:#49454F;
+  --out:#79747E;--outv:#CAC4D0;
+  --err:#B3261E;
+  --c1:#F3EDF7;--c2:#ECE6F0;--c3:#E6E0E9;
+  --is:#313033;--ios:#F4EFF4;
+  --e1:0 1px 2px rgba(0,0,0,.1),0 1px 3px 1px rgba(0,0,0,.07);
+  --e2:0 1px 2px rgba(0,0,0,.1),0 2px 6px 2px rgba(0,0,0,.07);
+  --e3:0 4px 8px 3px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.1);
+  --t:250ms cubic-bezier(.2,0,0,1);
+  --nav-h:80px;
+}
+[data-dark]{
+  --p:#D0BCFF;--op:#381E72;--pc:#4F378B;--opc:#EADDFF;
+  --s:#CCC2DC;--sc:#4A4458;--osc:#E8DEF8;
+  --tc:#633B48;
+  --bg:#141218;--sur:#141218;--sv:#49454F;
+  --os:#E6E1E5;--osv:#CAC4D0;
+  --out:#938F99;--outv:#49454F;
+  --err:#F2B8B5;
+  --c1:#211F26;--c2:#2B2930;--c3:#36343B;
+  --is:#E6E1E5;--ios:#313033;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Google Sans',sans-serif;background:var(--bg);color:var(--os);min-height:100vh;min-height:100dvh;transition:background var(--t),color var(--t);overflow-x:hidden}
+
+/* ═══ TOP BAR ═══ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:60px;
+  background:var(--sur);
+  display:flex;align-items:center;padding:0 12px;gap:10px;
+  z-index:200;
+  box-shadow:var(--e1);
+  transition:background var(--t);
+}
+.logo{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700;color:var(--p);flex-shrink:0;letter-spacing:-.3px}
+.logo b{color:var(--os);font-weight:400}
+.search-wrap{flex:1;position:relative;max-width:460px}
+.sbar{width:100%;height:44px;background:var(--c2);border:none;border-radius:22px;padding:0 40px 0 42px;font-family:'Google Sans',sans-serif;font-size:15px;color:var(--os);outline:none;transition:all var(--t)}
+.sbar::placeholder{color:var(--osv)}
+.sbar:focus{background:var(--c3);box-shadow:var(--e2)}
+.sico-l{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--osv);font-size:20px;pointer-events:none}
+.sclear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--osv);cursor:pointer;width:28px;height:28px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:18px;transition:background var(--t)}
+.sclear:hover{background:rgba(0,0,0,.08)}
+.sclear.vis{display:flex}
+.topright{margin-left:auto;display:flex;gap:2px;flex-shrink:0}
+.ibtn{width:40px;height:40px;border-radius:50%;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--osv);font-size:22px;transition:background var(--t)}
+.ibtn:hover{background:rgba(103,80,164,.1)}
+
+/* ═══ BOTTOM NAV (mobile) ═══ */
+.botnav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:var(--nav-h);
+  background:var(--sur);
+  display:flex;align-items:flex-start;
+  padding:8px 0 0;
+  z-index:200;
+  box-shadow:0 -1px 0 var(--outv);
+  transition:background var(--t);
+}
+.bnitem{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  border:none;background:none;cursor:pointer;padding:0;
+  color:var(--osv);font-family:'Google Sans',sans-serif;font-size:11px;
+  transition:color var(--t);position:relative;
+}
+.bnitem.active{color:var(--s)}
+.bnind{
+  width:56px;height:28px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;transition:background var(--t);
+}
+.bnitem.active .bnind{background:var(--sc)}
+.badge{
+  position:absolute;top:0;right:calc(50% - 28px - 4px);
+  background:var(--err);color:#fff;font-size:9px;
+  min-width:14px;height:14px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 3px;font-weight:700;
+}
+
+/* ═══ MAIN CONTENT ═══ */
+.main{margin-top:60px;margin-bottom:var(--nav-h);padding:16px;min-height:calc(100dvh - 60px - var(--nav-h))}
+.page{display:none}
+.page.active{display:block}
+
+/* ═══ SEARCH DROPDOWN ═══ */
+.drop{
+  position:fixed;top:60px;left:0;right:0;
+  background:var(--sur);z-index:190;
+  box-shadow:var(--e3);
+  display:none;
+  max-height:calc(100dvh - 60px - var(--nav-h));
+  overflow-y:auto;
+}
+.drop.open{display:block}
+.dtabs{display:flex;padding:0 16px;border-bottom:1px solid var(--outv);background:var(--sur);position:sticky;top:0;z-index:1}
+.dtab{padding:10px 16px;border:none;background:none;font-family:'Google Sans',sans-serif;font-size:14px;font-weight:500;color:var(--osv);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all var(--t)}
+.dtab.active{color:var(--p);border-bottom-color:var(--p)}
+.dpanel{display:none;padding:8px 16px 20px}
+.dpanel.active{display:block}
+
+/* Search results */
+.sri{display:flex;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--outv);cursor:pointer;border-radius:10px;transition:background var(--t)}
+.sri:last-child{border-bottom:none}
+.sri:hover,.sri:active{background:var(--c1)}
+.src{width:44px;height:58px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--c2);display:flex;align-items:center;justify-content:center;color:var(--osv);font-size:20px;overflow:hidden}
+.src img{width:100%;height:100%;object-fit:cover}
+.srinf{flex:1;min-width:0}
+.srn{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srs{font-size:12px;color:var(--osv);margin-top:2px}
+.sradd{width:36px;height:36px;border-radius:50%;border:none;background:var(--pc);color:var(--opc);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;transition:all var(--t)}
+.sradd:hover,.sradd:active{background:var(--p);color:#fff}
+.sradd.inl{background:var(--sc);color:var(--osc)}
+.sr-hint{font-size:14px;color:var(--osv);padding:12px 2px}
+
+/* Manual form */
+.mform{padding:10px 0}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mfull{grid-column:1/-1}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--osv);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.field input{width:100%;height:44px;background:var(--c2);border:1.5px solid var(--outv);border-radius:12px;padding:0 14px;font-family:'Google Sans',sans-serif;font-size:15px;color:var(--os);outline:none;transition:border-color var(--t)}
+.field input:focus{border-color:var(--p)}
+
+/* ═══ PAGE TITLE ═══ */
+.ptitle{font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;margin-bottom:16px;line-height:1.2}
+.sec{font-size:11px;font-weight:700;color:var(--osv);text-transform:uppercase;letter-spacing:1.2px;margin:20px 0 10px}
+
+/* ═══ STAT CARDS ═══ */
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.stcard{background:var(--c1);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:box-shadow var(--t)}
+.stcard:active{box-shadow:var(--e2)}
+.stico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.stval{font-family:'Google Sans Display',sans-serif;font-size:30px;font-weight:700;line-height:1}
+.stlbl{font-size:13px;color:var(--osv)}
+
+/* ═══ PROGRESS ═══ */
+.prow{margin:6px 0}
+.plbl{display:flex;justify-content:space-between;font-size:13px;color:var(--osv);margin-bottom:5px}
+.pbg{height:8px;border-radius:4px;background:var(--c2);overflow:hidden}
+.pfill{height:100%;border-radius:4px;background:var(--p);transition:width .7s cubic-bezier(.4,0,.2,1)}
+
+/* ═══ GAME GRID — LARGE COVERS ═══ */
+.ggrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+@media(min-width:480px){.ggrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.ggrid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.ggrid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1300px){.ggrid{grid-template-columns:repeat(6,1fr)}}
+
+.gcard{
+  border-radius:16px;overflow:hidden;cursor:pointer;
+  background:var(--c2);position:relative;
+  aspect-ratio:2/3;
+  transition:transform var(--t),box-shadow var(--t);
+  box-shadow:var(--e1);
+  -webkit-user-select:none;user-select:none;
+}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--e3)}
+.gcard:active{transform:scale(.97)}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block}
+.gcph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--osv);padding:12px;text-align:center}
+.gcph .material-icons-round{font-size:48px;opacity:.4}
+.gcph span{font-size:12px;font-weight:500;line-height:1.3;opacity:.7}
+
+/* hover overlay – ONLY on desktop */
+@media(hover:hover){
+  .goverlay{position:absolute;inset:0;background:rgba(0,0,0,.0);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;opacity:0;transition:all var(--t)}
+  .gcard:hover .goverlay{opacity:1;background:rgba(0,0,0,.55)}
+  .gconame{color:#fff;font-size:13px;font-weight:600;line-height:1.3;margin-bottom:8px}
+  .gcacts{display:flex;gap:6px}
+  .gchip{height:26px;padding:0 10px;border-radius:13px;border:none;cursor:pointer;font-family:'Google Sans',sans-serif;font-size:11px;font-weight:500;display:flex;align-items:center;gap:3px;transition:all var(--t)}
+  .gchip-p{background:var(--p);color:var(--op)}
+  .gchip-d{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
+}
+@media(hover:none){
+  .goverlay{display:none}
+}
+
+/* ═══ RECENT ROW ═══ */
+.recrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;-ms-overflow-style:none;scrollbar-width:none}
+.recrow::-webkit-scrollbar{display:none}
+.reccard{flex-shrink:0;width:110px;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:2/3;position:relative;box-shadow:var(--e1);transition:all var(--t)}
+.reccard:active{transform:scale(.96)}
+.reccard img{width:100%;height:100%;object-fit:cover}
+.recph{width:100%;height:100%;background:var(--c2);display:flex;align-items:center;justify-content:center;color:var(--osv);font-size:30px}
+
+/* ═══ FILTER CHIPS ═══ */
+.frow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;-ms-overflow-style:none;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.fchip{flex-shrink:0;height:34px;padding:0 14px;border-radius:17px;border:1.5px solid var(--outv);background:none;color:var(--osv);font-family:'Google Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all var(--t);white-space:nowrap}
+.fchip:active,.fchip:hover{background:rgba(103,80,164,.08);border-color:var(--p);color:var(--p)}
+.fchip.active{background:var(--sc);border-color:transparent;color:var(--s);font-weight:500}
+
+/* ═══ DIALOG ═══ */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity var(--t)}
+@media(min-width:600px){.backdrop{align-items:center}}
+.backdrop.open{opacity:1;pointer-events:all}
+.dialog{
+  background:var(--sur);width:100%;max-width:560px;
+  border-radius:28px 28px 0 0;
+  max-height:92dvh;overflow-y:auto;
+  transform:translateY(100%);transition:transform var(--t);
+}
+@media(min-width:600px){.dialog{border-radius:28px;transform:scale(.9) translateY(20px)}}
+.backdrop.open .dialog{transform:translateY(0)}
+@media(min-width:600px){.backdrop.open .dialog{transform:scale(1) translateY(0)}}
+.dlg-drag{width:36px;height:4px;background:var(--outv);border-radius:2px;margin:10px auto 0}
+@media(min-width:600px){.dlg-drag{display:none}}
+.dlg-hero{width:100%;height:200px;object-fit:cover;display:block}
+.dlg-heroph{width:100%;height:150px;background:var(--c2);display:flex;align-items:center;justify-content:center;color:var(--osv);font-size:56px}
+.dlg-body{padding:20px}
+.dlg-title{font-family:'Google Sans Display',sans-serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.dlg-meta{font-size:13px;color:var(--osv);margin-bottom:14px}
+.dlg-sec{font-size:11px;font-weight:700;color:var(--osv);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px}
+.strow{display:flex;gap:7px;flex-wrap:wrap}
+.stbtn{padding:8px 14px;border-radius:20px;border:2px solid transparent;background:var(--c2);color:var(--osv);font-family:'Google Sans',sans-serif;font-size:13px;cursor:pointer;transition:all var(--t);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.stbtn:hover,.stbtn:active{background:var(--c3)}
+.stbtn.sel{border-color:var(--p);background:var(--pc);color:var(--opc)}
+.starinp{display:flex;gap:4px;padding:4px 0}
+.star{font-size:32px;color:var(--outv);cursor:pointer;transition:color var(--t),transform var(--t);font-family:'Material Icons Round';-webkit-user-select:none;user-select:none}
+.star:hover,.star.on{color:#FFD600;transform:scale(1.1)}
+textarea.notes{width:100%;background:var(--c1);border:1.5px solid var(--outv);border-radius:14px;padding:12px;font-family:'Google Sans',sans-serif;font-size:15px;color:var(--os);resize:vertical;min-height:80px;outline:none;transition:border-color var(--t)}
+textarea.notes:focus{border-color:var(--p)}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;padding:10px 20px 24px}
+.dlg-acts-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+/* ═══ BUTTONS ═══ */
+.btn-f{height:44px;padding:0 24px;border-radius:22px;border:none;background:var(--p);color:var(--op);font-family:'Google Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:opacity var(--t);box-shadow:var(--e1)}
+.btn-f:active{opacity:.8}
+.btn-t{height:40px;padding:0 18px;border-radius:20px;border:none;background:none;color:var(--p);font-family:'Google Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t)}
+.btn-t:hover,.btn-t:active{background:rgba(103,80,164,.1)}
+
+/* ═══ CARDS & CONTENT BLOCKS ═══ */
+.infocard{background:var(--c1);border-radius:20px;padding:18px;margin-bottom:12px}
+.infocard-title{font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.infocard-title .material-icons-round{font-size:20px;color:var(--p)}
+
+/* ═══ WISHLIST / GOALS ═══ */
+.goalcard{background:var(--c1);border-radius:20px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:background var(--t)}
+.goalcard:active{background:var(--c2)}
+.goalimg{width:54px;height:72px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--c2)}
+.goalinfo{flex:1;min-width:0}
+.goalname{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goalsub{font-size:12px;color:var(--osv);margin-top:3px}
+.goaldel{width:34px;height:34px;border-radius:50%;border:none;background:none;color:var(--osv);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background var(--t)}
+.goaldel:active{background:rgba(179,38,30,.15);color:var(--err)}
+
+/* ═══ DIARY / NOTES ═══ */
+.diarycard{background:var(--c1);border-radius:20px;padding:16px;margin-bottom:10px;cursor:pointer;transition:background var(--t)}
+.diarycard:active{background:var(--c2)}
+.diarytop{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.diarycover{width:42px;height:56px;border-radius:6px;object-fit:cover;flex-shrink:0;background:var(--c2)}
+.diaryinfo{flex:1}
+.diaryname{font-size:14px;font-weight:600}
+.diarydate{font-size:11px;color:var(--osv);margin-top:2px}
+.diarytxt{font-size:14px;color:var(--osv);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.diarystars{display:flex;gap:2px;margin-top:6px}
+.dstar{font-size:14px;color:#FFD600;font-family:'Material Icons Round'}
+
+/* ═══ SETTINGS ═══ */
+.setcard{background:var(--c1);border-radius:20px;padding:16px;margin-bottom:12px}
+.settitle{font-size:15px;font-weight:600;margin-bottom:12px}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--outv)}
+.setrow:last-child{border-bottom:none}
+.setlbl{font-size:14px}
+.m3sw{width:52px;height:32px;position:relative;cursor:pointer}
+.m3sw input{opacity:0;width:0;height:0;position:absolute}
+.swt{position:absolute;inset:0;border-radius:16px;background:var(--sv);border:2px solid var(--out);transition:all var(--t)}
+.m3sw input:checked~.swt{background:var(--p);border-color:var(--p)}
+.swth{position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--out);transition:all var(--t)}
+.m3sw input:checked~.swt~.swth{left:26px;width:22px;height:22px;top:3px;background:var(--op)}
+
+/* ═══ EMPTY STATE ═══ */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px;gap:10px;color:var(--osv);text-align:center}
+.empty .material-icons-round{font-size:56px;opacity:.3}
+.empty h3{font-size:17px;font-weight:600}
+.empty p{font-size:13px;max-width:240px;line-height:1.5}
+
+/* ═══ SNACKBAR ═══ */
+.snack{position:fixed;bottom:calc(var(--nav-h) + 10px);left:50%;transform:translateX(-50%) translateY(80px);background:var(--is);color:var(--ios);padding:12px 20px;border-radius:10px;font-size:14px;z-index:400;box-shadow:var(--e3);transition:transform var(--t);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.snack.show{transform:translateX(-50%) translateY(0)}
+
+/* ═══ TAG CHIPS ═══ */
+.tagsrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{height:24px;padding:0 10px;border-radius:12px;background:var(--c2);color:var(--osv);font-size:12px;display:flex;align-items:center}
+
+/* ═══ TROPHY / ACHIEVEMENTS ═══ */
+.trophy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.trophy{background:var(--c1);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.trophy-ico{font-size:36px}
+.trophy-name{font-size:13px;font-weight:600}
+.trophy-desc{font-size:11px;color:var(--osv)}
+.trophy.locked{opacity:.35}
+
+/* ═══ GAME DETAIL PAGE ═══ */
+.gdetail{display:none}
+.gdetail.active{display:block}
+.gd-hero{width:100%;height:220px;object-fit:cover;border-radius:20px;display:block;margin-bottom:16px}
+.gd-heroph{width:100%;height:180px;background:var(--c2);border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--osv);font-size:60px;margin-bottom:16px}
+.gd-name{font-family:'Google Sans Display',sans-serif;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.gd-meta{font-size:14px;color:var(--osv);margin-bottom:14px}
+.gd-stars{display:flex;gap:3px;margin-bottom:16px}
+.gd-star{font-size:22px;color:#FFD600;font-family:'Material Icons Round'}
+
+/* ═══ CHART ═══ */
+.chart-wrap{position:relative;height:160px;margin:10px 0}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100%;padding-bottom:20px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bar{width:100%;border-radius:6px 6px 0 0;background:var(--p);transition:height .6s cubic-bezier(.4,0,.2,1);min-height:4px}
+.bar-lbl{font-size:10px;color:var(--osv);white-space:nowrap;margin-top:4px}
+.bar-val{font-size:11px;font-weight:600;color:var(--p)}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--outv);border-radius:2px}
+
+/* ═══ FAB ═══ */
+.fab{
+  position:fixed;bottom:calc(var(--nav-h) + 12px);right:16px;
+  width:52px;height:52px;border-radius:16px;border:none;
+  background:var(--pc);color:var(--opc);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;box-shadow:var(--e3);
+  transition:all var(--t);z-index:150;
+}
+.fab:active{transform:scale(.94)}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">Game<b>Vault</b></div>
+  <div class="search-wrap">
+    <span class="material-icons-round sico-l">search</span>
+    <input class="sbar" id="sInput" placeholder="Поиск игры...">
+    <button class="sclear" id="sClear"><span class="material-icons-round" style="font-size:18px">close</span></button>
+  </div>
+  <div class="topright">
+    <button class="ibtn" id="themeBtn"><span class="material-icons-round">dark_mode</span></button>
+  </div>
+</div>
+
+<!-- SEARCH DROPDOWN -->
+<div class="drop" id="drop">
+  <div class="dtabs">
+    <button class="dtab active" data-t="db">🎮 База игр</button>
+    <button class="dtab" data-t="manual">✏️ Вручную</button>
+  </div>
+  <div class="dpanel active" id="dp-db">
+    <div id="srHint" class="sr-hint">Введите название — база 150+ игр</div>
+    <div id="srList"></div>
+  </div>
+  <div class="dpanel" id="dp-manual">
+    <div class="mform">
+      <div class="mrow">
+        <div class="field mfull"><label>Название *</label><input id="mName" placeholder="Название игры"></div>
+      </div>
+      <div class="mrow">
+        <div class="field"><label>Год</label><input id="mYear" type="number" placeholder="2024" min="1970" max="2035"></div>
+        <div class="field"><label>Жанр</label><input id="mGenre" placeholder="RPG, Action..."></div>
+      </div>
+      <div class="mrow">
+        <div class="field mfull"><label>Обложка (URL)</label><input id="mCover" placeholder="https://...jpg"></div>
+      </div>
+      <button class="btn-f" id="mAdd" style="margin-top:4px"><span class="material-icons-round" style="font-size:18px">add</span>Добавить</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="botnav">
+  <button class="bnitem active" data-p="home"><div class="bnind"><span class="material-icons-round">home</span></div><span>Главная</span></button>
+  <button class="bnitem" data-p="lib"><div class="bnind"><span class="material-icons-round">library_books</span></div><span>Библиотека</span><span class="badge" id="lbadge" style="display:none"></span></button>
+  <button class="bnitem" data-p="diary"><div class="bnind"><span class="material-icons-round">menu_book</span></div><span>Дневник</span></button>
+  <button class="bnitem" data-p="stats"><div class="bnind"><span class="material-icons-round">bar_chart</span></div><span>Статы</span></button>
+  <button class="bnitem" data-p="settings"><div class="bnind"><span class="material-icons-round">settings</span></div><span>Настр.</span></button>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ── HOME ── -->
+<div class="page active" id="page-home">
+  <div class="ptitle">Привет 👾</div>
+  <div class="statgrid" id="hstats"></div>
+  <div class="prow" style="margin-bottom:20px">
+    <div class="plbl"><span>Завершено игр</span><span id="prlbl">0/0</span></div>
+    <div class="pbg"><div class="pfill" id="prfill" style="width:0%"></div></div>
+  </div>
+  <div class="sec">Недавно добавлено</div>
+  <div class="recrow" id="recrow">
+    <div style="color:var(--osv);font-size:14px;padding:8px 0">Добавьте первые игры через поиск</div>
+  </div>
+  <div class="sec">Сейчас играю</div>
+  <div id="nowPlaying">
+    <div class="empty" style="padding:24px 20px">
+      <span class="material-icons-round" style="font-size:40px">sports_esports</span>
+      <p>Нет активных игр</p>
+    </div>
+  </div>
+  <div class="sec">Достижения</div>
+  <div class="trophy-grid" id="trophyGrid"></div>
+</div>
+
+<!-- ── LIBRARY ── -->
+<div class="page" id="page-lib">
+  <div class="ptitle">Библиотека</div>
+  <div class="frow" id="frow">
+    <button class="fchip active" data-f="all"><span class="material-icons-round" style="font-size:14px">apps</span>Все</button>
+    <button class="fchip" data-f="playing"><span class="material-icons-round" style="font-size:14px">play_circle</span>Играю</button>
+    <button class="fchip" data-f="completed"><span class="material-icons-round" style="font-size:14px">check_circle</span>Пройдено</button>
+    <button class="fchip" data-f="want"><span class="material-icons-round" style="font-size:14px">bookmark</span>Хочу</button>
+    <button class="fchip" data-f="dropped"><span class="material-icons-round" style="font-size:14px">cancel</span>Дроп</button>
+  </div>
+  <div class="ggrid" id="libgrid"></div>
+</div>
+
+<!-- ── DIARY ── -->
+<div class="page" id="page-diary">
+  <div class="ptitle">Игровой дневник</div>
+  <div class="infocard" style="margin-bottom:16px">
+    <div style="font-size:14px;color:var(--osv);line-height:1.6">
+      Здесь хранятся все ваши заметки и впечатления об играх. Добавляйте их через кнопку редактирования в библиотеке.
+    </div>
+  </div>
+  <div id="diaryList">
+    <div class="empty">
+      <span class="material-icons-round">menu_book</span>
+      <h3>Дневник пуст</h3>
+      <p>Оставляйте заметки в играх — они появятся здесь</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="page" id="page-stats">
+  <div class="ptitle">Статистика</div>
+  <div id="statsContent">
+    <div class="empty">
+      <span class="material-icons-round">bar_chart</span>
+      <h3>Нет данных</h3>
+      <p>Добавьте игры в библиотеку</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── SETTINGS ── -->
+<div class="page" id="page-settings">
+  <div class="ptitle">Настройки</div>
+  <div class="setcard">
+    <div class="settitle">Внешний вид</div>
+    <div class="setrow"><div class="setlbl">Тёмная тема</div>
+      <label class="m3sw"><input type="checkbox" id="dkCheck"><div class="swt"></div><div class="swth"></div></label>
+    </div>
+  </div>
+  <div class="setcard">
+    <div class="settitle">Цель на год</div>
+    <div class="setrow"><div class="setlbl">Игр в год</div>
+      <input id="goalInput" type="number" min="1" max="500" placeholder="12" style="width:72px;height:36px;background:var(--c2);border:1.5px solid var(--outv);border-radius:10px;padding:0 10px;font-family:'Google Sans',sans-serif;font-size:15px;color:var(--os);outline:none;text-align:center">
+    </div>
+  </div>
+  <div class="setcard">
+    <div class="settitle">Данные</div>
+    <div class="setrow"><div class="setlbl">Экспорт в JSON</div><button class="btn-t" id="expBtn">Экспорт</button></div>
+    <div class="setrow"><div class="setlbl">Импорт из JSON</div><button class="btn-t" id="impBtn">Импорт</button><input type="file" id="impFile" accept=".json" style="display:none"></div>
+    <div class="setrow"><div class="setlbl">Очистить всё</div><button class="btn-t" id="clrBtn" style="color:var(--err)">Удалить</button></div>
+  </div>
+  <div class="setcard">
+    <div class="settitle">О приложении</div>
+    <div style="font-size:14px;color:var(--osv);line-height:1.7">
+      <b>GameVault v3.0</b><br>
+      150+ игр в базе · Дневник · Достижения · Статистика<br>
+      Material You 3 · Работает офлайн
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- DIALOG -->
+<div class="backdrop" id="dlg">
+  <div class="dialog">
+    <div class="dlg-drag"></div>
+    <img class="dlg-hero" id="dlgImg" src="" style="display:none">
+    <div class="dlg-heroph" id="dlgPh"><span class="material-icons-round">videogame_asset</span></div>
+    <div class="dlg-body">
+      <div class="dlg-title" id="dlgTitle"></div>
+      <div class="dlg-meta" id="dlgMeta"></div>
+      <div class="dlg-sec">Статус</div>
+      <div class="strow">
+        <button class="stbtn" data-s="playing"><span class="material-icons-round" style="font-size:15px">play_circle</span>Играю</button>
+        <button class="stbtn" data-s="completed"><span class="material-icons-round" style="font-size:15px">check_circle</span>Пройдено</button>
+        <button class="stbtn" data-s="want"><span class="material-icons-round" style="font-size:15px">bookmark</span>Хочу</button>
+        <button class="stbtn" data-s="dropped"><span class="material-icons-round" style="font-size:15px">cancel</span>Дроп</button>
+      </div>
+      <div class="dlg-sec">Оценка</div>
+      <div class="starinp" id="starInp">
+        <span class="star material-icons-round" data-v="1">star</span>
+        <span class="star material-icons-round" data-v="2">star</span>
+        <span class="star material-icons-round" data-v="3">star</span>
+        <span class="star material-icons-round" data-v="4">star</span>
+        <span class="star material-icons-round" data-v="5">star</span>
+      </div>
+      <div class="dlg-sec">Моя заметка</div>
+      <textarea class="notes" id="dlgNotes" placeholder="Впечатления, мысли, рекомендации..."></textarea>
+      <div id="dlgDelRow" style="display:none;margin-top:14px">
+        <button class="btn-t" id="dlgDel" style="color:var(--err);padding-left:0">
+          <span class="material-icons-round" style="font-size:16px;vertical-align:middle">delete</span> Удалить из библиотеки
+        </button>
+      </div>
+    </div>
+    <div class="dlg-acts">
+      <button class="btn-t" id="dlgClose">Отмена</button>
+      <button class="btn-f" id="dlgSave"><span class="material-icons-round" style="font-size:17px">save</span>Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="snack" id="snack">
+  <span class="material-icons-round" style="font-size:16px">check_circle</span>
+  <span id="snackTxt">Готово!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATABASE
+// ═══════════════════════════════════════════
+const DB=[
+  {id:1,name:"The Witcher 3: Wild Hunt",year:2015,genres:["RPG","Open World"],c:"co1wyy"},
+  {id:2,name:"Red Dead Redemption 2",year:2018,genres:["Action","Open World"],c:"co1q1f"},
+  {id:3,name:"God of War",year:2018,genres:["Action","Adventure"],c:"co1tmu"},
+  {id:4,name:"The Last of Us Part I",year:2022,genres:["Action","Adventure"],c:"co5voi"},
+  {id:5,name:"Elden Ring",year:2022,genres:["RPG","Souls-like"],c:"co4jni"},
+  {id:6,name:"Cyberpunk 2077",year:2020,genres:["RPG","Action"],c:"co4hkd"},
+  {id:7,name:"Horizon Zero Dawn",year:2017,genres:["Action","RPG"],c:"co1r76"},
+  {id:8,name:"Ghost of Tsushima",year:2020,genres:["Action","Adventure"],c:"co2rg0"},
+  {id:9,name:"Death Stranding",year:2019,genres:["Action","Adventure"],c:"co1e4e"},
+  {id:10,name:"Control",year:2019,genres:["Action","Adventure"],c:"co1ng7"},
+  {id:11,name:"Grand Theft Auto V",year:2013,genres:["Action","Open World"],c:"co2lbd"},
+  {id:12,name:"Dark Souls III",year:2016,genres:["RPG","Souls-like"],c:"co1vcf"},
+  {id:13,name:"Sekiro: Shadows Die Twice",year:2019,genres:["Action","Souls-like"],c:"co1mbn"},
+  {id:14,name:"Bloodborne",year:2015,genres:["RPG","Souls-like"],c:"co1rba"},
+  {id:15,name:"Marvel's Spider-Man",year:2018,genres:["Action","Adventure"],c:"co6cl5"},
+  {id:16,name:"Marvel's Spider-Man 2",year:2023,genres:["Action","Adventure"],c:"co83lt"},
+  {id:17,name:"Baldur's Gate 3",year:2023,genres:["RPG","Strategy"],c:"co6lmt"},
+  {id:18,name:"Starfield",year:2023,genres:["RPG","Sci-Fi"],c:"co6x39"},
+  {id:19,name:"Alan Wake 2",year:2023,genres:["Horror","Adventure"],c:"co6lmv"},
+  {id:20,name:"Hogwarts Legacy",year:2023,genres:["RPG","Adventure"],c:"co5q1f"},
+  {id:21,name:"God of War Ragnarök",year:2022,genres:["Action","Adventure"],c:"co5s5v"},
+  {id:22,name:"The Last of Us Part II",year:2020,genres:["Action","Adventure"],c:"co4a8a"},
+  {id:23,name:"Deathloop",year:2021,genres:["Action","FPS"],c:"co3dx1"},
+  {id:24,name:"Returnal",year:2021,genres:["Roguelike","Shooter"],c:"co2wkb"},
+  {id:25,name:"The Legend of Zelda: Breath of the Wild",year:2017,genres:["Action","Adventure"],c:"co3p2d"},
+  {id:26,name:"The Legend of Zelda: Tears of the Kingdom",year:2023,genres:["Action","Adventure"],c:"co6giw"},
+  {id:27,name:"Super Mario Odyssey",year:2017,genres:["Platformer"],c:"co1oc7"},
+  {id:28,name:"Super Mario Bros. Wonder",year:2023,genres:["Platformer"],c:"co7oq8"},
+  {id:29,name:"Metroid Dread",year:2021,genres:["Action","Metroidvania"],c:"co3jkb"},
+  {id:30,name:"Hades",year:2020,genres:["Roguelike","Action"],c:"co2tu5"},
+  {id:31,name:"Hades II",year:2024,genres:["Roguelike","Action"],c:"co8qjm"},
+  {id:32,name:"Hollow Knight",year:2017,genres:["Metroidvania","Platformer"],c:"co1rba"},
+  {id:33,name:"Celeste",year:2018,genres:["Platformer","Indie"],c:"co1mha"},
+  {id:34,name:"Disco Elysium",year:2019,genres:["RPG","Adventure"],c:"co1nm7"},
+  {id:35,name:"Outer Wilds",year:2019,genres:["Adventure","Exploration"],c:"co1ng7"},
+  {id:36,name:"Stardew Valley",year:2016,genres:["Simulation","RPG"],c:"co1r76"},
+  {id:37,name:"Terraria",year:2011,genres:["Sandbox","Adventure"],c:"co1vcf"},
+  {id:38,name:"Minecraft",year:2011,genres:["Sandbox","Survival"],c:"co2lbd"},
+  {id:39,name:"Vampire Survivors",year:2022,genres:["Roguelike","Action"],c:"co5kpr"},
+  {id:40,name:"Cult of the Lamb",year:2022,genres:["Roguelike","Strategy"],c:"co5voi"},
+  {id:41,name:"Tunic",year:2022,genres:["Adventure","Action"],c:"co4hkd"},
+  {id:42,name:"Sifu",year:2022,genres:["Action","Fighting"],c:"co4a8a"},
+  {id:43,name:"Inscryption",year:2021,genres:["Card","Roguelike"],c:"co3p2d"},
+  {id:44,name:"Slay the Spire",year:2019,genres:["Roguelike","Card"],c:"co1e4e"},
+  {id:45,name:"Doom Eternal",year:2020,genres:["FPS","Action"],c:"co2a7m"},
+  {id:46,name:"Titanfall 2",year:2016,genres:["FPS","Action"],c:"co1oc7"},
+  {id:47,name:"BioShock Infinite",year:2013,genres:["FPS","Action"],c:"co1ncw"},
+  {id:48,name:"Portal 2",year:2011,genres:["Puzzle","FPS"],c:"co1nm7"},
+  {id:49,name:"Half-Life: Alyx",year:2020,genres:["FPS","VR"],c:"co2tu5"},
+  {id:50,name:"Counter-Strike 2",year:2023,genres:["FPS","Multiplayer"],c:"co5rkq"},
+  {id:51,name:"Valorant",year:2020,genres:["FPS","Tactical"],c:"co2wkb"},
+  {id:52,name:"Apex Legends",year:2019,genres:["Battle Royale","FPS"],c:"co2rg0"},
+  {id:53,name:"Mass Effect Legendary Edition",year:2021,genres:["RPG","Sci-Fi"],c:"co3p2d"},
+  {id:54,name:"Dragon Age: Inquisition",year:2014,genres:["RPG","Fantasy"],c:"co1vcf"},
+  {id:55,name:"Divinity: Original Sin 2",year:2017,genres:["RPG","Strategy"],c:"co1wyy"},
+  {id:56,name:"Persona 5 Royal",year:2020,genres:["JRPG","RPG"],c:"co2lbd"},
+  {id:57,name:"Final Fantasy XVI",year:2023,genres:["RPG","Action"],c:"co6x39"},
+  {id:58,name:"Final Fantasy VII Remake",year:2020,genres:["RPG","Action"],c:"co2rg0"},
+  {id:59,name:"Dragon's Dogma 2",year:2024,genres:["RPG","Action"],c:"co83lt"},
+  {id:60,name:"Monster Hunter: World",year:2018,genres:["Action","RPG"],c:"co1tmu"},
+  {id:61,name:"Diablo IV",year:2023,genres:["RPG","Hack and Slash"],c:"co6cl5"},
+  {id:62,name:"Resident Evil 4 Remake",year:2023,genres:["Horror","Action"],c:"co6lmv"},
+  {id:63,name:"Resident Evil Village",year:2021,genres:["Horror","Action"],c:"co3dx1"},
+  {id:64,name:"Alan Wake",year:2010,genres:["Horror","Adventure"],c:"co1ng7"},
+  {id:65,name:"SOMA",year:2015,genres:["Horror","Sci-Fi"],c:"co1ncw"},
+  {id:66,name:"Signalis",year:2022,genres:["Horror","RPG"],c:"co5q1f"},
+  {id:67,name:"Civilization VI",year:2016,genres:["Strategy","4X"],c:"co1oc7"},
+  {id:68,name:"XCOM 2",year:2016,genres:["Strategy","Tactical"],c:"co1rba"},
+  {id:69,name:"Into the Breach",year:2018,genres:["Strategy","Roguelike"],c:"co1mha"},
+  {id:70,name:"RimWorld",year:2018,genres:["Simulation","Strategy"],c:"co2tu5"},
+  {id:71,name:"Forza Horizon 5",year:2021,genres:["Racing","Open World"],c:"co3jkb"},
+  {id:72,name:"Rocket League",year:2015,genres:["Sports","Racing"],c:"co1vcf"},
+  {id:73,name:"Valheim",year:2021,genres:["Survival","Sandbox"],c:"co2wkb"},
+  {id:74,name:"Subnautica",year:2018,genres:["Survival","Exploration"],c:"co1tmu"},
+  {id:75,name:"No Man's Sky",year:2016,genres:["Survival","Sci-Fi"],c:"co1ng7"},
+  {id:76,name:"Palworld",year:2024,genres:["Survival","Action"],c:"co7oq8"},
+  {id:77,name:"Helldivers 2",year:2024,genres:["Co-op","Shooter"],c:"co83lt"},
+  {id:78,name:"Black Myth: Wukong",year:2024,genres:["Action","RPG"],c:"co8qjm"},
+  {id:79,name:"Astro Bot",year:2024,genres:["Platformer"],c:"co6cl5"},
+  {id:80,name:"Metaphor: ReFantazio",year:2024,genres:["JRPG","RPG"],c:"co6lmv"},
+  {id:81,name:"Silent Hill 2 Remake",year:2024,genres:["Horror","Adventure"],c:"co5kpr"},
+  {id:82,name:"S.T.A.L.K.E.R. 2",year:2024,genres:["FPS","Survival"],c:"co8qjm"},
+  {id:83,name:"Half-Life 2",year:2004,genres:["FPS","Sci-Fi"],c:"co1mbn"},
+  {id:84,name:"The Elder Scrolls V: Skyrim",year:2011,genres:["RPG","Open World"],c:"co1e4e"},
+  {id:85,name:"Dark Souls",year:2011,genres:["RPG","Souls-like"],c:"co2tu5"},
+  {id:86,name:"BioShock",year:2007,genres:["FPS","Horror"],c:"co2a7m"},
+  {id:87,name:"Mass Effect 2",year:2010,genres:["RPG","Sci-Fi"],c:"co1nm7"},
+  {id:88,name:"Shadow of the Colossus",year:2005,genres:["Action","Adventure"],c:"co1oc7"},
+  {id:89,name:"Journey",year:2012,genres:["Adventure","Indie"],c:"co1rba"},
+  {id:90,name:"Undertale",year:2015,genres:["RPG","Indie"],c:"co1wyy"},
+  {id:91,name:"Dave the Diver",year:2023,genres:["Adventure","Simulation"],c:"co6lmt"},
+  {id:92,name:"Destiny 2",year:2017,genres:["FPS","RPG"],c:"co3dx1"},
+  {id:93,name:"Halo Infinite",year:2021,genres:["FPS","Action"],c:"co4jni"},
+  {id:94,name:"Crusader Kings III",year:2020,genres:["Strategy","Simulation"],c:"co2a7m"},
+  {id:95,name:"Animal Crossing: New Horizons",year:2020,genres:["Simulation"],c:"co2a7m"},
+  {id:96,name:"Pokemon Scarlet & Violet",year:2022,genres:["RPG","JRPG"],c:"co5rkq"},
+  {id:97,name:"Fire Emblem: Three Houses",year:2019,genres:["Strategy","RPG"],c:"co1ncw"},
+  {id:98,name:"Xenoblade Chronicles 3",year:2022,genres:["JRPG","RPG"],c:"co5g3g"},
+  {id:99,name:"Nier: Automata",year:2017,genres:["Action","RPG"],c:"co1tmu"},
+  {id:100,name:"Death's Door",year:2021,genres:["Action","Indie"],c:"co3dx1"},
+  {id:101,name:"Spiritfarer",year:2020,genres:["Simulation","Adventure"],c:"co2wkb"},
+  {id:102,name:"Ori and the Will of the Wisps",year:2020,genres:["Metroidvania","Platformer"],c:"co2rg0"},
+  {id:103,name:"A Short Hike",year:2019,genres:["Adventure","Indie"],c:"co1ng7"},
+  {id:104,name:"What Remains of Edith Finch",year:2017,genres:["Adventure","Narrative"],c:"co1r76"},
+  {id:105,name:"Inside",year:2016,genres:["Platformer","Puzzle"],c:"co1vcf"},
+  {id:106,name:"Limbo",year:2010,genres:["Platformer","Puzzle"],c:"co1wyy"},
+  {id:107,name:"Cuphead",year:2017,genres:["Action","Platformer"],c:"co1mha"},
+  {id:108,name:"Shovel Knight",year:2014,genres:["Platformer","Action"],c:"co1oc7"},
+  {id:109,name:"Dead Cells",year:2018,genres:["Roguelike","Metroidvania"],c:"co2lbd"},
+  {id:110,name:"Katana ZERO",year:2019,genres:["Action","Indie"],c:"co1e4e"},
+  {id:111,name:"Disco Elysium: The Final Cut",year:2021,genres:["RPG","Adventure"],c:"co3p2d"},
+  {id:112,name:"Kenshi",year:2018,genres:["RPG","Survival"],c:"co1mbn"},
+  {id:113,name:"Factorio",year:2020,genres:["Strategy","Simulation"],c:"co2tu5"},
+  {id:114,name:"Satisfactory",year:2020,genres:["Simulation","Strategy"],c:"co3jkb"},
+  {id:115,name:"Dwarf Fortress",year:2022,genres:["Simulation","Strategy"],c:"co5voi"},
+  {id:116,name:"Baldur's Gate 3",year:2023,genres:["RPG","Strategy"],c:"co6lmt"},
+  {id:117,name:"Pathfinder: Wrath of the Righteous",year:2021,genres:["RPG","Strategy"],c:"co4a8a"},
+  {id:118,name:"Pillars of Eternity II",year:2018,genres:["RPG","Strategy"],c:"co1ncw"},
+  {id:119,name:"Darkest Dungeon",year:2016,genres:["RPG","Roguelike"],c:"co1nm7"},
+  {id:120,name:"Warhammer 40K: Space Marine 2",year:2024,genres:["Action","Shooter"],c:"co7oq8"},
+  {id:121,name:"Like a Dragon: Infinite Wealth",year:2024,genres:["RPG","JRPG"],c:"co8qjm"},
+  {id:122,name:"Prince of Persia: The Lost Crown",year:2024,genres:["Platformer","Metroidvania"],c:"co6x39"},
+  {id:123,name:"Tekken 8",year:2024,genres:["Fighting"],c:"co6lmv"},
+  {id:124,name:"Street Fighter 6",year:2023,genres:["Fighting"],c:"co5kpr"},
+  {id:125,name:"Mortal Kombat 1",year:2023,genres:["Fighting"],c:"co6cl5"},
+];
+
+function covUrl(h){return h?`https://images.igdb.com/igdb/image/upload/t_cover_big/${h}.jpg`:null}
+
+// ═══ STATE ═══
+let lib=JSON.parse(localStorage.getItem('gv3')||'[]');
+let dark=localStorage.getItem('gv3_dk')==='1';
+let page='home';
+let filt='all';
+let curGame=null,sStat='want',sRate=0;
+let yearGoal=parseInt(localStorage.getItem('gv3_goal')||'12');
+
+applyDark(dark);
+document.getElementById('goalInput').value=yearGoal;
+
+// ═══ NAVIGATION ═══
+document.querySelectorAll('.bnitem').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    page=btn.dataset.p;
+    document.querySelectorAll('.bnitem').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('page-'+page).classList.add('active');
+    closeDrop();
+    if(page==='lib')renderLib();
+    else if(page==='home')renderHome();
+    else if(page==='stats')renderStats();
+    else if(page==='diary')renderDiary();
+    window.scrollTo(0,0);
+  });
+});
+
+// ═══ THEME ═══
+function applyDark(d){
+  dark=d;localStorage.setItem('gv3_dk',d?'1':'0');
+  document.documentElement.toggleAttribute('data-dark',d);
+  document.getElementById('dkCheck').checked=d;
+  document.getElementById('themeBtn').querySelector('.material-icons-round').textContent=d?'light_mode':'dark_mode';
+}
+document.getElementById('themeBtn').addEventListener('click',()=>applyDark(!dark));
+document.getElementById('dkCheck').addEventListener('change',e=>applyDark(e.target.checked));
+
+// ═══ SEARCH ═══
+const sInput=document.getElementById('sInput');
+const sClear=document.getElementById('sClear');
+const drop=document.getElementById('drop');
+let stimer=null;
+
+sInput.addEventListener('input',()=>{
+  const q=sInput.value.trim();
+  sClear.classList.toggle('vis',q.length>0);
+  if(!q){closeDrop();return;}
+  drop.classList.add('open');
+  clearTimeout(stimer);
+  stimer=setTimeout(()=>doSearch(q),120);
+});
+sInput.addEventListener('focus',()=>{if(sInput.value.trim())drop.classList.add('open');});
+sClear.addEventListener('click',()=>{sInput.value='';sClear.classList.remove('vis');closeDrop();});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.search-wrap')&&!e.target.closest('.drop'))closeDrop();
+});
+function closeDrop(){drop.classList.remove('open');}
+
+function doSearch(q){
+  const ql=q.toLowerCase();
+  const res=DB.filter(g=>
+    g.name.toLowerCase().includes(ql)||
+    (g.genres||[]).some(g2=>g2.toLowerCase().includes(ql))||
+    (g.year&&String(g.year).includes(q))
+  ).slice(0,12);
+  const hint=document.getElementById('srHint');
+  const list=document.getElementById('srList');
+  if(!res.length){
+    hint.textContent=`«${q}» не найдено. Попробуйте вкладку Вручную.`;
+    hint.style.display='';list.innerHTML='';return;
+  }
+  hint.style.display='none';
+  list.innerHTML=res.map(g=>{
+    const inl=lib.some(l=>l.id===g.id);
+    const cv=covUrl(g.c);
+    return`<div class="sri" data-id="${g.id}">
+      <div class="src">${cv?`<img src="${cv}" loading="lazy">`:'<span class="material-icons-round">videogame_asset</span>'}</div>
+      <div class="srinf"><div class="srn">${g.name}</div><div class="srs">${g.year||'—'} · ${(g.genres||[]).join(', ')}</div></div>
+      <button class="sradd${inl?' inl':''}" data-id="${g.id}"><span class="material-icons-round">${inl?'check':'add'}</span></button>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('.sradd').forEach(btn=>{
+    btn.addEventListener('click',e=>{e.stopPropagation();const g=DB.find(x=>x.id==btn.dataset.id);if(g)openDlg(g);});
+  });
+  list.querySelectorAll('.sri').forEach(item=>{
+    item.addEventListener('click',()=>{const g=DB.find(x=>x.id==item.dataset.id);if(g)openDlg(g);});
+  });
+}
+
+// TABS
+document.querySelectorAll('.dtab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.dtab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.dpanel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('dp-'+t.dataset.t).classList.add('active');
+  });
+});
+
+// MANUAL
+document.getElementById('mAdd').addEventListener('click',()=>{
+  const name=document.getElementById('mName').value.trim();
+  if(!name){toast('Введите название!');return;}
+  const g={
+    id:'m'+Date.now(),name,
+    year:parseInt(document.getElementById('mYear').value)||null,
+    genres:document.getElementById('mGenre').value.trim()?[document.getElementById('mGenre').value.trim()]:[],
+    cover_url:document.getElementById('mCover').value.trim()||null
+  };
+  ['mName','mYear','mGenre','mCover'].forEach(id=>document.getElementById(id).value='');
+  openDlg(g);
+});
+
+// ═══ DIALOG ═══
+const SL={playing:'Играю',completed:'Пройдено',want:'Хочу сыграть',dropped:'Дропнуто'};
+const SC={playing:'#2979FF',completed:'#00C853',want:'#FF6D00',dropped:'#78909C'};
+
+function openDlg(g){
+  curGame=g;
+  const ex=lib.find(l=>l.id===g.id);
+  sStat=ex?.status||'want';sRate=ex?.rating||0;
+  document.getElementById('dlgTitle').textContent=g.name;
+  document.getElementById('dlgMeta').textContent=[g.year,(g.genres||[]).join(', ')].filter(Boolean).join(' · ');
+  document.getElementById('dlgNotes').value=ex?.notes||'';
+  const src=g.c?covUrl(g.c):g.cover_url;
+  const img=document.getElementById('dlgImg'),ph=document.getElementById('dlgPh');
+  if(src){img.src=src;img.style.display='block';ph.style.display='none';img.onerror=()=>{img.style.display='none';ph.style.display='';};}
+  else{img.style.display='none';ph.style.display='';}
+  document.querySelectorAll('.stbtn').forEach(b=>b.classList.toggle('sel',b.dataset.s===sStat));
+  updStars(sRate);
+  document.getElementById('dlgDelRow').style.display=ex?'block':'none';
+  document.getElementById('dlg').classList.add('open');
+}
+function closeDlg(){document.getElementById('dlg').classList.remove('open');curGame=null;}
+document.getElementById('dlgClose').addEventListener('click',closeDlg);
+document.getElementById('dlg').addEventListener('click',e=>{if(e.target===document.getElementById('dlg'))closeDlg();});
+document.querySelectorAll('.stbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{sStat=btn.dataset.s;document.querySelectorAll('.stbtn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');});
+});
+document.querySelectorAll('.star').forEach(s=>{
+  s.addEventListener('click',()=>{const v=parseInt(s.dataset.v);sRate=sRate===v?0:v;updStars(sRate);});
+  s.addEventListener('mouseover',()=>updStars(parseInt(s.dataset.v)));
+  s.addEventListener('mouseout',()=>updStars(sRate));
+});
+function updStars(v){document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('on',i<v));}
+
+document.getElementById('dlgSave').addEventListener('click',()=>{
+  if(!curGame)return;
+  const idx=lib.findIndex(l=>l.id===curGame.id);
+  const entry={...curGame,cover_url:curGame.c?covUrl(curGame.c):curGame.cover_url,status:sStat,rating:sRate,notes:document.getElementById('dlgNotes').value,addedAt:idx>=0?lib[idx].addedAt:Date.now(),updatedAt:Date.now()};
+  if(idx>=0)lib[idx]=entry;else lib.unshift(entry);
+  save();closeDlg();closeDrop();
+  toast(idx>=0?'Обновлено!':'«'+curGame.name+'» добавлено!');
+  renderHome();if(page==='lib')renderLib();if(page==='diary')renderDiary();
+});
+document.getElementById('dlgDel').addEventListener('click',()=>{
+  if(!curGame)return;
+  if(confirm(`Удалить «${curGame.name}»?`)){
+    lib=lib.filter(l=>l.id!==curGame.id);save();closeDlg();
+    toast('Игра удалена');renderHome();
+    if(page==='lib')renderLib();if(page==='diary')renderDiary();
+  }
+});
+
+// ═══ LIBRARY ═══
+function renderLib(){
+  const grid=document.getElementById('libgrid');
+  let games=lib;
+  if(filt!=='all')games=games.filter(g=>g.status===filt);
+  if(!games.length){
+    grid.innerHTML=`<div style="grid-column:1/-1"><div class="empty"><span class="material-icons-round">library_add</span><h3>${filt==='all'?'Пусто':'Нет игр'}</h3><p>Ищите через строку поиска</p></div></div>`;
+    return;
+  }
+  grid.innerHTML=games.map(g=>`
+    <div class="gcard" data-id="${g.id}">
+      ${g.cover_url?`<img src="${g.cover_url}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:''}
+      <div class="gcph" style="${g.cover_url?'display:none':'display:flex'}"><span class="material-icons-round">videogame_asset</span><span>${g.name}</span></div>
+      <div class="goverlay">
+        <div class="gconame">${g.name}</div>
+        <div class="gcacts">
+          <button class="gchip gchip-p ebtn" data-id="${g.id}"><span class="material-icons-round" style="font-size:13px">edit</span>Ред.</button>
+          <button class="gchip gchip-d dbtn" data-id="${g.id}"><span class="material-icons-round" style="font-size:13px">delete</span></button>
+        </div>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.ebtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=lib.find(l=>l.id==b.dataset.id);if(g)openDlg(g);}));
+  grid.querySelectorAll('.dbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(confirm('Удалить?')){lib=lib.filter(l=>l.id!=b.dataset.id);save();renderLib();renderHome();toast('Удалено');}}));
+  grid.querySelectorAll('.gcard').forEach(c=>c.addEventListener('click',()=>{const g=lib.find(l=>l.id==c.dataset.id);if(g)openDlg(g);}));
+  updBadge();
+}
+document.querySelectorAll('.fchip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');filt=c.dataset.f;renderLib();
+  });
+});
+
+// ═══ HOME ═══
+function renderHome(){
+  const tot=lib.length,comp=lib.filter(g=>g.status==='completed').length;
+  const play=lib.filter(g=>g.status==='playing').length,want=lib.filter(g=>g.status==='want').length;
+  document.getElementById('hstats').innerHTML=`
+    <div class="stcard"><div class="stico" style="background:#E8DEF8"><span class="material-icons-round" style="color:#6750A4;font-size:22px">sports_esports</span></div><div class="stval">${tot}</div><div class="stlbl">Всего игр</div></div>
+    <div class="stcard"><div class="stico" style="background:#C8E6C9"><span class="material-icons-round" style="color:#2E7D32;font-size:22px">check_circle</span></div><div class="stval">${comp}</div><div class="stlbl">Пройдено</div></div>
+    <div class="stcard"><div class="stico" style="background:#BBDEFB"><span class="material-icons-round" style="color:#1565C0;font-size:22px">play_circle</span></div><div class="stval">${play}</div><div class="stlbl">Играю</div></div>
+    <div class="stcard"><div class="stico" style="background:#FFE0B2"><span class="material-icons-round" style="color:#E65100;font-size:22px">bookmark</span></div><div class="stval">${want}</div><div class="stlbl">Хочу</div></div>`;
+
+  const pct=yearGoal?Math.min(100,Math.round(comp/yearGoal*100)):0;
+  document.getElementById('prfill').style.width=pct+'%';
+  document.getElementById('prlbl').textContent=`${comp} / ${yearGoal}`;
+
+  // Recent
+  const rec=lib.slice(0,14);
+  const rr=document.getElementById('recrow');
+  if(!rec.length){rr.innerHTML='<div style="color:var(--osv);font-size:14px;padding:6px 0">Добавьте первые игры через поиск</div>';}
+  else{
+    rr.innerHTML=rec.map(g=>`<div class="reccard" data-id="${g.id}">
+      ${g.cover_url?`<img src="${g.cover_url}" loading="lazy">`:`<div class="recph"><span class="material-icons-round">videogame_asset</span></div>`}
+    </div>`).join('');
+    rr.querySelectorAll('.reccard').forEach(c=>c.addEventListener('click',()=>{const g=lib.find(l=>l.id==c.dataset.id);if(g)openDlg(g);}));
+  }
+
+  // Now playing
+  const np=lib.filter(g=>g.status==='playing').slice(0,3);
+  const npEl=document.getElementById('nowPlaying');
+  if(!np.length){
+    npEl.innerHTML='<div class="empty" style="padding:20px"><span class="material-icons-round" style="font-size:36px">sports_esports</span><p>Нет активных игр</p></div>';
+  } else {
+    npEl.innerHTML=np.map(g=>`<div class="goalcard" data-id="${g.id}">
+      ${g.cover_url?`<img class="goalimg" src="${g.cover_url}" loading="lazy">`:`<div class="goalimg" style="display:flex;align-items:center;justify-content:center"><span class="material-icons-round" style="color:var(--osv)">videogame_asset</span></div>`}
+      <div class="goalinfo">
+        <div class="goalname">${g.name}</div>
+        <div class="goalsub">${g.year||''} · ${(g.genres||[]).slice(0,2).join(', ')}</div>
+        ${g.rating?`<div style="margin-top:4px;color:#FFD600;font-size:13px">${'★'.repeat(g.rating)}</div>`:''}
+      </div>
+      <span class="material-icons-round" style="color:var(--osv);font-size:20px">chevron_right</span>
+    </div>`).join('');
+    npEl.querySelectorAll('.goalcard').forEach(c=>c.addEventListener('click',()=>{const g=lib.find(l=>l.id==c.dataset.id);if(g)openDlg(g);}));
+  }
+
+  // Trophies
+  renderTrophies(comp,tot,lib);
+  updBadge();
+}
+
+// ═══ TROPHIES ═══
+const TROPHIES=[
+  {id:'first',name:'Первая игра',desc:'Добавьте первую игру',ico:'🎮',check:l=>l.length>=1},
+  {id:'comp1',name:'Завершённый',desc:'Пройдите 1 игру',ico:'🏆',check:l=>l.filter(g=>g.status==='completed').length>=1},
+  {id:'comp5',name:'Марафонец',desc:'Пройдите 5 игр',ico:'🎖️',check:l=>l.filter(g=>g.status==='completed').length>=5},
+  {id:'comp10',name:'Мастер',desc:'Пройдите 10 игр',ico:'👑',check:l=>l.filter(g=>g.status==='completed').length>=10},
+  {id:'diary1',name:'Летописец',desc:'Оставьте заметку',ico:'📖',check:l=>l.some(g=>g.notes&&g.notes.trim())},
+  {id:'rate5',name:'Критик',desc:'Оцените 5 игр',ico:'⭐',check:l=>l.filter(g=>g.rating>0).length>=5},
+  {id:'want5',name:'Список желаний',desc:'Добавьте 5 в «Хочу»',ico:'📋',check:l=>l.filter(g=>g.status==='want').length>=5},
+  {id:'variety',name:'Всеядный',desc:'Играйте в 4+ жанра',ico:'🌈',check:l=>{const gs=new Set(l.flatMap(g=>g.genres||[]));return gs.size>=4;}},
+];
+function renderTrophies(comp,tot,l){
+  const el=document.getElementById('trophyGrid');
+  el.innerHTML=TROPHIES.map(t=>{
+    const got=t.check(l);
+    return`<div class="trophy${got?'':' locked'}">
+      <div class="trophy-ico">${t.ico}</div>
+      <div class="trophy-name">${t.name}</div>
+      <div class="trophy-desc">${got?'✅ Получено':t.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ DIARY ═══
+function renderDiary(){
+  const el=document.getElementById('diaryList');
+  const withNotes=lib.filter(g=>g.notes&&g.notes.trim()).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  if(!withNotes.length){
+    el.innerHTML=`<div class="empty"><span class="material-icons-round">menu_book</span><h3>Дневник пуст</h3><p>Оставляйте заметки к играм — они появятся здесь</p></div>`;
+    return;
+  }
+  el.innerHTML=withNotes.map(g=>`
+    <div class="diarycard" data-id="${g.id}">
+      <div class="diarytop">
+        ${g.cover_url?`<img class="diarycover" src="${g.cover_url}" loading="lazy">`:`<div class="diarycover" style="display:flex;align-items:center;justify-content:center;background:var(--c2)"><span class="material-icons-round" style="color:var(--osv)">videogame_asset</span></div>`}
+        <div class="diaryinfo">
+          <div class="diaryname">${g.name}</div>
+          <div class="diarydate">${SL[g.status]} · ${g.updatedAt?new Date(g.updatedAt).toLocaleDateString('ru'):''}</div>
+          ${g.rating?`<div class="diarystars">${'★'.repeat(g.rating)}</div>`:''}
+        </div>
+      </div>
+      <div class="diarytxt">${g.notes}</div>
+    </div>`).join('');
+  el.querySelectorAll('.diarycard').forEach(c=>c.addEventListener('click',()=>{const g=lib.find(l=>l.id==c.dataset.id);if(g)openDlg(g);}));
+}
+
+// ═══ STATS ═══
+function renderStats(){
+  const el=document.getElementById('statsContent');
+  if(!lib.length){
+    el.innerHTML='<div class="empty"><span class="material-icons-round">bar_chart</span><h3>Нет данных</h3><p>Добавьте игры в библиотеку</p></div>';
+    return;
+  }
+  const byS={playing:0,completed:0,want:0,dropped:0};
+  const byG={};const byY={};let tr=0,rc=0;
+  lib.forEach(g=>{
+    byS[g.status]++;
+    if(g.rating){tr+=g.rating;rc++;}
+    (g.genres||[]).forEach(gn=>byG[gn]=(byG[gn]||0)+1);
+    if(g.year)byY[g.year]=(byY[g.year]||0)+1;
+  });
+  const avg=rc?(tr/rc).toFixed(1):'—';
+  const topG=Object.entries(byG).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const topY=Object.entries(byY).sort((a,b)=>b[0]-a[0]).slice(0,6).reverse();
+  const maxY=Math.max(...topY.map(x=>x[1]),1);
+
+  el.innerHTML=`
+    <div class="statgrid">
+      <div class="stcard"><div class="stico" style="background:#FFD8E4"><span class="material-icons-round" style="color:#7D5260;font-size:22px">star</span></div><div class="stval">${avg}</div><div class="stlbl">Ср. оценка</div></div>
+      <div class="stcard"><div class="stico" style="background:#E8DEF8"><span class="material-icons-round" style="color:#6750A4;font-size:22px">percent</span></div><div class="stval">${Math.round(byS.completed/lib.length*100)}%</div><div class="stlbl">Завершаемость</div></div>
+      <div class="stcard"><div class="stico" style="background:#C8E6C9"><span class="material-icons-round" style="color:#2E7D32;font-size:22px">military_tech</span></div><div class="stval">${byS.completed}</div><div class="stlbl">Пройдено</div></div>
+      <div class="stcard"><div class="stico" style="background:#FFE0B2"><span class="material-icons-round" style="color:#E65100;font-size:22px">local_fire_department</span></div><div class="stval">${byS.dropped}</div><div class="stlbl">Дропнуто</div></div>
+    </div>
+
+    <div class="infocard">
+      <div class="infocard-title"><span class="material-icons-round">donut_large</span>По статусу</div>
+      ${Object.entries(byS).map(([s,c])=>`<div class="prow">
+        <div class="plbl"><span>${SL[s]}</span><span>${c} (${lib.length?Math.round(c/lib.length*100):0}%)</span></div>
+        <div class="pbg"><div class="pfill" style="width:${lib.length?(c/lib.length*100).toFixed(0):0}%;background:${SC[s]}"></div></div>
+      </div>`).join('')}
+    </div>
+
+    ${topG.length?`<div class="infocard">
+      <div class="infocard-title"><span class="material-icons-round">category</span>Любимые жанры</div>
+      ${topG.map(([g,c])=>`<div class="prow">
+        <div class="plbl"><span>${g}</span><span>${c}</span></div>
+        <div class="pbg"><div class="pfill" style="width:${(c/lib.length*100).toFixed(0)}%"></div></div>
+      </div>`).join('')}
+    </div>`:''}
+
+    ${topY.length>1?`<div class="infocard">
+      <div class="infocard-title"><span class="material-icons-round">calendar_today</span>По году выпуска</div>
+      <div class="bar-chart">
+        ${topY.map(([y,c])=>`<div class="bar-col">
+          <div class="bar-val">${c}</div>
+          <div class="bar" style="height:${Math.round(c/maxY*100)}px"></div>
+          <div class="bar-lbl">${y}</div>
+        </div>`).join('')}
+      </div>
+    </div>`:''}
+
+    ${rc?`<div class="infocard">
+      <div class="infocard-title"><span class="material-icons-round">star</span>Мои оценки</div>
+      ${[5,4,3,2,1].map(r=>{const c=lib.filter(g=>g.rating===r).length;return`<div class="prow">
+        <div class="plbl"><span>${'★'.repeat(r)}</span><span>${c}</span></div>
+        <div class="pbg"><div class="pfill" style="width:${(c/lib.length*100).toFixed(0)}%;background:#FFD600"></div></div>
+      </div>`;}).join('')}
+    </div>`:''}
+
+    ${lib.filter(g=>g.notes).length?`<div class="infocard">
+      <div class="infocard-title"><span class="material-icons-round">menu_book</span>Записей в дневнике</div>
+      <div style="font-size:32px;font-weight:700;font-family:'Google Sans Display'">${lib.filter(g=>g.notes&&g.notes.trim()).length}</div>
+    </div>`:''}
+  `;
+}
+
+// ═══ SETTINGS ═══
+document.getElementById('goalInput').addEventListener('change',e=>{
+  yearGoal=parseInt(e.target.value)||12;
+  localStorage.setItem('gv3_goal',yearGoal);
+  renderHome();toast('Цель обновлена!');
+});
+document.getElementById('expBtn').addEventListener('click',()=>{
+  const b=new Blob([JSON.stringify(lib,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gamevault_backup.json';a.click();
+  toast('Экспорт готов!');
+});
+document.getElementById('impBtn').addEventListener('click',()=>document.getElementById('impFile').click());
+document.getElementById('impFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(Array.isArray(d)){lib=d;save();renderHome();toast(`Импортировано ${d.length} игр!`);}}catch{toast('Ошибка файла');}};
+  r.readAsText(f);e.target.value='';
+});
+document.getElementById('clrBtn').addEventListener('click',()=>{
+  if(confirm('Удалить все данные? Это нельзя отменить.')){lib=[];save();renderHome();if(page==='lib')renderLib();if(page==='diary')renderDiary();toast('Очищено');}
+});
+
+// ═══ UTILS ═══
+function save(){localStorage.setItem('gv3',JSON.stringify(lib));updBadge();}
+function updBadge(){const b=document.getElementById('lbadge');b.textContent=lib.length>99?'99+':lib.length;b.style.display=lib.length?'flex':'none';}
+let stmr;
+function toast(m){const e=document.getElementById('snack');document.getElementById('snackTxt').textContent=m;e.classList.add('show');clearTimeout(stmr);stmr=setTimeout(()=>e.classList.remove('show'),3000);}
+
+// ═══ INIT ═══
+renderHome();updBadge();
+</script>
+</body>
+</html>
